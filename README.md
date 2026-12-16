@@ -1,140 +1,175 @@
-<!-- markdownlint-disable-file MD033 MD045 -->
-# Cloudflare Temp Email - Free Temporary Email Service
+# 使用 cloudflare 免费服务，搭建临时邮箱
 
-<p align="center">
-  <a href="https://temp-mail-docs.awsl.uk/en/" target="_blank">
-    <img alt="docs" src="https://img.shields.io/badge/docs-grey?logo=vitepress">
-  </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/releases/latest" target="_blank">
-    <img alt="GitHub release" src="https://img.shields.io/github/v/release/dreamhunter2333/cloudflare_temp_email">
-  </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/blob/main/LICENSE" target="_blank">
-    <img alt="MIT License" src="https://img.shields.io/github/license/dreamhunter2333/cloudflare_temp_email">
-  </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/graphs/contributors" target="_blank">
-   <img alt="GitHub contributors" src="https://img.shields.io/github/contributors/dreamhunter2333/cloudflare_temp_email">
-  </a>
-  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/dreamhunter2333/cloudflare_temp_email">
-  <img alt="GitHub commit" src="https://img.shields.io/github/last-commit/dreamhunter2333/cloudflare_temp_email">
-</p>
-
-<p align="center">
-  <a href="https://hellogithub.com/repository/2ccc64bb1ba346b480625f584aa19eb1" target="_blank">
-    <img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=2ccc64bb1ba346b480625f584aa19eb1&claim_uid=FxNypXK7UQ9OECT" alt="Featured｜HelloGitHub" height="30"/>
-  </a>
-</p>
-
-<p align="center">
-  <strong>English</strong> |
-  <a href="README.ZH-CN.md">简体中文</a> |
-  <a href="docs/readme/README.JA.md">日本語</a> |
-  <a href="docs/readme/README.ES.md">Español</a> |
-  <a href="docs/readme/README.PT-BR.md">Português (Brasil)</a> |
-  <a href="docs/readme/README.DE.md">Deutsch</a> |
-  <a href="docs/readme/README.AR.md">العربية</a> |
-  <a href="docs/readme/README.ZH-HANT.md">繁體中文</a> |
-  <a href="docs/readme/README.FR.md">Français</a> |
-  <a href="docs/readme/README.RU.md">Русский</a> |
-  <a href="docs/readme/README.IT.md">Italiano</a>
-</p>
-
-<p align="center">
-  <a href="https://temp-mail-docs.awsl.uk/en/guide/quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#en-guide"><img src="docs/assets/readme/buttons.svg#en-guide" width="162" height="36" alt="Deployment guide"></picture></a>
-  <a href="https://mail.awsl.uk/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#en-demo"><img src="docs/assets/readme/buttons.svg#en-demo" width="112" height="36" alt="Live demo"></picture></a>
-  <a href="https://t.me/cloudflare_temp_email"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#en-telegram"><img src="docs/assets/readme/buttons.svg#en-telegram" width="176" height="36" alt="Telegram community"></picture></a>
-</p>
-
-> This project is for learning and personal use only. Please do not use it for any illegal activities, or you will be responsible for the consequences.
-
-**A fully-featured temporary email service!**
-
-- **Completely Free** - Built on Cloudflare's free services with zero cost
-- **High Performance** - Rust WASM email parsing for extremely fast response
-- **Modern UI** - Responsive design with multi-language support and easy operation
-- **Address Password** - Support setting individual passwords for email addresses to enhance security
-- **Agent-friendly** - Built-in mailbox [`skill`](skills/cf-temp-mail-agent-mail/SKILL.md) for AI agents
-- **Mobile admin** - Community client [CloudMail](https://github.com/Lur1N77777/CloudMail) for Android admin and mailbox management
-
-<details>
-<summary>Star History</summary>
+## [English](README_EN.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=dreamhunter2333/cloudflare_temp_email&type=Date&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=dreamhunter2333/cloudflare_temp_email&type=Date" />
-  <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=dreamhunter2333/cloudflare_temp_email&type=Date" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dreamhunter2333/cloudflare_temp_email&type=Date&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=dreamhunter2333/cloudflare_temp_email&type=Date" />
+  <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=dreamhunter2333/cloudflare_temp_email&type=Date" />
 </picture>
 
-</details>
+- [使用 cloudflare 免费服务，搭建临时邮箱](#使用-cloudflare-免费服务搭建临时邮箱)
+  - [English](#english)
+  - [在线演示](#在线演示)
+  - [功能/TODO](#功能todo)
+  - [什么是临时邮箱](#什么是临时邮箱)
+  - [Cloudflare 服务](#cloudflare-服务)
+  - [wrangler 的安装](#wrangler-的安装)
+  - [D1 数据库](#d1-数据库)
+  - [Cloudflare workers 后端](#cloudflare-workers-后端)
+  - [Cloudflare Workers 后端](#cloudflare-workers-后端-1)
+  - [Cloudflare Email Routing](#cloudflare-email-routing)
+  - [Cloudflare Pages 前端](#cloudflare-pages-前端)
+  - [参考资料](#参考资料)
 
-<details>
-<summary>Table of Contents</summary>
+## [在线演示](https://temp-email.dreamhunter2333.xyz/)
 
-- [Cloudflare Temp Email - Free Temporary Email Service](#cloudflare-temp-email---free-temporary-email-service)
-  - [Deployment Documentation - Quick Start](#deployment-documentation---quick-start)
-  - [Live Demo](#live-demo)
-  - [Core Features](#core-features)
-  - [Technical Architecture](#technical-architecture)
-  - [Changelog](#changelog)
+## 功能/TODO
 
-</details>
+- [x] Cloudflare D1 作为数据库
+- [x] 使用 Cloudflare Pages 部署前端
+- [x] 使用 Cloudflare Workers 部署后端
+- [x] email 转发使用 Cloudflare Email Routing
+- [x] 使用 password 重新登录之前的邮箱
+- [x] 获取自定义名字的邮箱
+- [x] 支持多语言
+- [x] 增加访问授权，可作为私人站点
+- [x] 增加自动回复功能
+- [ ] 免费版附件过大会造成 Exceeded CPU Limit 错误
 
-## Deployment Documentation - Quick Start
+---
 
-### Deploy with an AI agent
+## 什么是临时邮箱
 
-Copy this prompt into your AI agent:
+临时邮箱，也被称为一次性邮箱或临时邮件地址，是一种用于临时接收邮件的虚拟邮箱。与常规邮箱不同，临时邮箱旨在提供一种匿名且临时的邮件接收解决方案。
 
-```text
-Help me deploy Cloudflare Temp Email using this guide: list what I need first, then share the frontend and API URLs and the verification results after deployment.
-https://temp-mail-docs.awsl.uk/en/guide/quick-start
+临时邮箱往往由网站或在线服务提供商提供，用户可以在需要注册或接收验证邮件时使用临时邮箱地址，而无需暴露自己的真实邮箱地址。这样做的好处是可以保护个人隐私
+
+---
+
+## Cloudflare 服务
+
+- `D1` 是 `Cloudflare` 的原生无服务器数据库。
+- `Pages` 是 `Cloudflare` 的静态网站托管服务, 速度超快，始终保持最新状态。
+- `Workers` 是 `Cloudflare` 的 `serverless` 应用服务，可以在全球 300 个数据中心运行代码, 而无需配置或维护基础架构。
+- `Cloudflare Email Routing` 可以处理域名的所有电子邮件流量，而无需管理电子邮件服务器。
+
+---
+
+## wrangler 的安装
+
+安装 wrangler
+
+```bash
+npm install wrangler -g
 ```
 
-<p>
-  <a href="https://temp-mail-docs.awsl.uk/en/guide/cli/pre-requisite"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#en-terminal"><img src="docs/assets/readme/buttons.svg#en-terminal" width="168" height="36" alt="Deploy with the CLI"></picture></a>
-  <a href="https://temp-mail-docs.awsl.uk/en/guide/ui/d1"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#en-cloudflare"><img src="docs/assets/readme/buttons.svg#en-cloudflare" width="259" height="36" alt="Deploy with Cloudflare Dashboard"></picture></a>
-  <a href="https://temp-mail-docs.awsl.uk/en/guide/actions/github-action"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#en-github-actions"><img src="docs/assets/readme/buttons.svg#en-github-actions" width="217" height="36" alt="Deploy with GitHub Actions"></picture></a>
-</p>
+克隆项目
 
-[Documentation](https://temp-mail-docs.awsl.uk/en/) | [Feature guide](https://temp-mail-docs.awsl.uk/en/guide/features/overview)
+```bash
+git clone https://github.com/dreamhunter2333/cloudflare_temp_email.git
+```
 
-## Live Demo
+---
 
-Try it now → [https://mail.awsl.uk/](https://mail.awsl.uk/)
+## D1 数据库
 
-![Inbox with a sample message in English](vitepress-docs/docs/public/screenshots/inbox-en.webp)
+第一次执行登录 wrangler 命令时，会提示登录, 按提示操作即可
 
-<details>
-<summary>Service Status Monitoring</summary>
+```bash
+# 创建 D1 并执行 schema.sql
+wrangler d1 create dev
+wrangler d1 execute dev --file=db/schema.sql
+```
 
-[Live service status](https://uptime.aks.awsl.icu/status/temp-email)
+创建完成后，我们在 cloudflare 的控制台可以看到 D1 数据库
 
-| Service | Monitoring |
-| --- | --- |
-| [Backend](https://temp-email-api.awsl.uk/) | [![Deploy Backend Production](https://github.com/dreamhunter2333/cloudflare_temp_email/actions/workflows/backend_deploy.yaml/badge.svg)](https://github.com/dreamhunter2333/cloudflare_temp_email/actions/workflows/backend_deploy.yaml) ![Availability status](https://uptime.aks.awsl.icu/api/badge/10/status) ![Uptime](https://uptime.aks.awsl.icu/api/badge/10/uptime) ![Latency](https://uptime.aks.awsl.icu/api/badge/10/ping) ![Average response time](https://uptime.aks.awsl.icu/api/badge/10/avg-response) ![TLS certificate expiration](https://uptime.aks.awsl.icu/api/badge/10/cert-exp) ![Response time](https://uptime.aks.awsl.icu/api/badge/10/response) |
-| [Frontend](https://mail.awsl.uk/)          | [![Deploy Frontend](https://github.com/dreamhunter2333/cloudflare_temp_email/actions/workflows/frontend_deploy.yaml/badge.svg)](https://github.com/dreamhunter2333/cloudflare_temp_email/actions/workflows/frontend_deploy.yaml) ![Availability status](https://uptime.aks.awsl.icu/api/badge/12/status) ![Uptime](https://uptime.aks.awsl.icu/api/badge/12/uptime) ![Latency](https://uptime.aks.awsl.icu/api/badge/12/ping) ![Average response time](https://uptime.aks.awsl.icu/api/badge/12/avg-response) ![TLS certificate expiration](https://uptime.aks.awsl.icu/api/badge/12/cert-exp) ![Response time](https://uptime.aks.awsl.icu/api/badge/12/response)         |
+![D1](readme_assets/d1.png)
 
-</details>
+---
 
-## Core Features
+## Cloudflare workers 后端
 
-- **Mail** — Read, search, forward and send mail with attachments. Use AI to extract codes, summarize or translate messages.
-- **Addresses and accounts** — Create mailboxes on your domains, protect them with passwords, and link them to accounts with OAuth2 or passkey sign-in.
-- **Administration** — Manage roles, sending permissions, spam controls and scheduled cleanup.
-- **Integrations** — Use SMTP and IMAP, Telegram, webhooks, S3-compatible storage or an AI agent.
-- Web interface and Worker API messages (11): English, Simplified Chinese, Traditional Chinese, Japanese, Spanish, Brazilian Portuguese, German, Arabic, French, Russian, and Italian.
-- The Worker API returns English messages for an unsupported language code.
+初始化项目
 
-[Full feature list](docs/features/FEATURES.md) · [Illustrated feature guide](https://temp-mail-docs.awsl.uk/en/guide/features/overview)
+```bash
+cd worker
+pnpm install
+cp wrangler.toml.template wrangler.toml
+```
 
-## Technical Architecture
+修改 `wrangler.toml` 文件
 
-- **Web interface** — Vue 3, Vite and TypeScript power the inbox and admin console on Cloudflare Pages. Pages Functions forward API requests to the Worker.
-- **Mail and API** — Cloudflare Email Routing delivers incoming messages to the TypeScript Worker. The Worker handles mailbox operations, user accounts and admin APIs.
-- **Storage** — D1 stores mail and mailbox records. KV holds settings such as global sender filters, and attachment downloads can use S3-compatible storage such as R2 when configured.
-- **Parsing and mail clients** — The Rust WebAssembly module parses MIME messages. An optional Python proxy connects standard SMTP and IMAP clients to the Worker API.
+```bash
+name = "cloudflare_temp_email"
+main = "src/worker.js"
+compatibility_date = "2023-08-14"
+node_compat = true
 
-[System architecture, tech stack and components](docs/architecture/ARCHITECTURE.md)
+[vars]
+PREFIX = "tmp" # 要处理的邮箱名称前缀
+# 如果你想要你的网站私有，取消下面的注释，并修改密码
+# PASSWORDS = ["123", "456"]
+# admin 控制台密码
+# ADMIN_PASSWORDS = ["123", "456"]
+DOMAINS = ["xxx.xxx1" , "xxx.xxx2"] # 你的域名
+JWT_SECRET = "xxx" # 用于生成 jwt 的密钥
+BLACK_LIST = "" # 黑名单，用于过滤发件人，逗号分隔
 
-## Changelog
+[[d1_databases]]
+binding = "DB"
+database_name = "xxx" # D1 数据库名称
+database_id = "xxx" # D1 数据库 ID
+```
 
-See [CHANGELOG](CHANGELOG.md) for the latest updates.
+---
+
+## Cloudflare Workers 后端
+
+部署
+
+```bash
+pnpm run deploy
+```
+
+部署成功之后再路由中可以看到 `worker` 的 `url`，控制台也会输出 `worker` 的 `url`
+
+![worker](readme_assets/worker.png)
+
+---
+
+## Cloudflare Email Routing
+
+配置 `Cloudflare Email Routing` catch-all 发送到 `worker`
+
+
+![email](readme_assets/email.png)
+
+---
+
+## Cloudflare Pages 前端
+
+```bash
+cd frontend
+pnpm install
+cp .env.example .env.local
+```
+
+修改 `.env.local` 文件, 将 `VITE_API_BASE` 修改为 `worker` 的 `url`, 不要在末尾加 `/`
+
+例如: `VITE_API_BASE=https://xxx.xxx.workers.dev`
+
+```bash
+pnpm build --emptyOutDir
+# 根据提示创建 pages
+pnpm run deploy
+```
+
+![pages](readme_assets/pages.png)
+
+## 参考资料
+
+- https://developers.cloudflare.com/d1/
+- https://developers.cloudflare.com/pages/
+- https://developers.cloudflare.com/workers/
+- https://developers.cloudflare.com/email-routing/
